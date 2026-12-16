@@ -88,8 +88,8 @@ WSGI_APPLICATION = 'Park_IT.wsgi.application'
 IS_RENDER = os.getenv('RENDER_SERVICE_ID') is not None
 DATABASE_URL = os.getenv('DATABASE_URL')
 
-if IS_RENDER and DATABASE_URL:
-    # Production (Render) – use PostgreSQL
+if DATABASE_URL:
+    # Production (Vercel / Render) – use PostgreSQL (Supabase)
     DATABASES = {
         "default": dj_database_url.config(
             default=DATABASE_URL,
